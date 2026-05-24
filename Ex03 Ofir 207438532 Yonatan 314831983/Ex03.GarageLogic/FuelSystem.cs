@@ -32,17 +32,36 @@ namespace Ex03.GarageLogic
             }
             else
             {
-                throw new ValueRangeException(0, m_MaxFuelAmount - m_CurrentFuelAmount, "Fuel tank overflow.");
+                float maxAllowedToFill = m_MaxFuelAmount - m_CurrentFuelAmount;
+                throw new ValueRangeException(0, maxAllowedToFill);
             }
         }
 
         public float CurrentFuelAmount
         {
-            get { return m_CurrentFuelAmount; }
-            set { m_CurrentFuelAmount = value; } // נדרש כדי לאתחל את הרכב מהקובץ
+            get
+            {
+                return m_CurrentFuelAmount;
+            }
+            set
+            {
+                m_CurrentFuelAmount = value;
+            } 
         }
 
-        public float MaxFuelAmount { get { return m_MaxFuelAmount; } }
-        public eFuelType FuelType { get { return m_FuelType; } }
+        public float MaxFuelAmount
+        {
+            get
+            {
+                return m_MaxFuelAmount;
+            }
+        }
+        public eFuelType FuelType
+        {
+            get
+            {
+                return m_FuelType;
+            }
+        }
     }
 }

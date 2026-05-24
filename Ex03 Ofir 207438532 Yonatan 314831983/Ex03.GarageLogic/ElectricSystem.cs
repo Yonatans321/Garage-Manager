@@ -16,25 +16,38 @@ namespace Ex03.GarageLogic
         {
             if (i_HoursToCharge < 0)
             {
-                throw new ArgumentException("Cannot charge a negative amount of time.");
+                throw new ArgumentException("Cannot charge a negative amount of time");
             }
-
+            
             if (m_RemainingBatteryHours + i_HoursToCharge <= m_MaxBatteryHours)
             {
                 m_RemainingBatteryHours += i_HoursToCharge;
             }
             else
             {
-                throw new ValueRangeException(0, m_MaxBatteryHours - m_RemainingBatteryHours, "Battery capacity exceeded.");
+                float maxHoursToCharge = m_MaxBatteryHours - m_RemainingBatteryHours;
+                throw new ValueRangeException(0, maxHoursToCharge);
             }
         }
 
         public float RemainingBatteryHours
         {
-            get { return m_RemainingBatteryHours; }
-            set { m_RemainingBatteryHours = value; } 
+            get
+            {
+                return m_RemainingBatteryHours;
+            }
+            set
+            {
+                m_RemainingBatteryHours = value;
+            } 
         }
 
-        public float MaxBatteryHours { get { return m_MaxBatteryHours; } }
+        public float MaxBatteryHours
+        {
+            get
+            {
+                return m_MaxBatteryHours;
+            }
+        }
     }
 }
