@@ -1,0 +1,15 @@
+# Visual Studio פנים קבצי
+.vs/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.suo
+*.user
+*.db
+*.db-shm
+*.db-wal
+*.opendb
+
+# GitHub Copilot קבצי אינדקס של
+CopilotIndices/
