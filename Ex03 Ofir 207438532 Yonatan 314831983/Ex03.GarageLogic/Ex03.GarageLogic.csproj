@@ -39,7 +39,8 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="EnergySystems.cs" />
+    <Compile Include="ElectricSystem.cs" />
+    <Compile Include="FuelSystem.cs" />
     <Compile Include="GarageEnums.cs" />
     <Compile Include="GarageManager.cs" />
     <Compile Include="ValueRangeExeption.cs" />
