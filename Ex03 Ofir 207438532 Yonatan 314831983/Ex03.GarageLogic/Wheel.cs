@@ -20,7 +20,7 @@ namespace Ex03.GarageLogic
                 }
                 else
                 {
-                    throw new ValueRangeException(0, i_MaxAirPressure, "Air pressure is over the maximum limit");
+                    throw new ValueRangeException(0, i_MaxAirPressure);
                 }
             }
 
