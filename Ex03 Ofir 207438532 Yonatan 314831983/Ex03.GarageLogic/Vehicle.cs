@@ -10,7 +10,7 @@ namespace Ex03.GarageLogic
         protected float m_EnergyPercentageRemaining;
         protected List<Wheel> m_Wheels;
 
-        public Vehicle(string i_ModelName, string i_LicenseNumber)
+        public Vehicle(string i_LicenseNumber,string i_ModelName)
         {
             m_ModelName = i_ModelName;
             m_LicenseNumber = i_LicenseNumber;

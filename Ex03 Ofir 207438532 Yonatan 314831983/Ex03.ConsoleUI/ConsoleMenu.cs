@@ -1,6 +1,7 @@
-﻿using System;
+﻿using Ex03.GarageLogic;
+using System;
 using System.Collections.Generic;
-using Ex03.GarageLogic;
+
 
 namespace Ex03.ConsoleUI
 {
@@ -26,14 +27,14 @@ namespace Ex03.ConsoleUI
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine(string.Format("Error: {0}\n", ex.Message));
+                    Console.WriteLine(ex.Message);
                 }
             }
         }
 
         private void printMenuOptions()
         {
-            Console.WriteLine("=== Garage Management System ===");
+            Console.WriteLine("Garage Management System");
             Console.WriteLine("1. Load system vehicle data file (Vehicles.db)");
             Console.WriteLine("2. Insert a new vehicle to the garage");
             Console.WriteLine("3. Display garage vehicle licenses list");
@@ -49,16 +50,43 @@ namespace Ex03.ConsoleUI
         private bool handleChoice(string i_Choice)
         {
             bool keepRunning = true;
-            if (i_Choice == "1") { loadDatabaseFile(); }
-            else if (i_Choice == "2") { insertNewVehicle(); }
-            else if (i_Choice == "3") { displayLicenses(); }
-            else if (i_Choice == "4") { changeStatus(); }
-            else if (i_Choice == "5") { inflateToMax(); }
-            else if (i_Choice == "6") { refuel(); }
-            else if (i_Choice == "7") { charge(); }
-            else if (i_Choice == "8") { displayVehicleInfo(); }
-            else if (i_Choice == "9") { keepRunning = false; }
-            else { Console.WriteLine("Invalid option. Try again.\n"); }
+            if (i_Choice == "1")
+            {
+                loadDatabaseFile();
+            }
+            else if (i_Choice == "2")
+            {
+                insertNewVehicle();
+            }
+            else if (i_Choice == "3")
+            {
+                displayLicenses();
+            }
+            else if (i_Choice == "4")
+            {
+                changeStatus();
+            }
+            else if (i_Choice == "5")
+            {
+                inflateToMax();
+            }
+            else if (i_Choice == "6")
+            {
+                refuel();
+            }
+            else if (i_Choice == "7")
+            {
+                charge();
+            }
+            else if (i_Choice == "8")
+            {
+                displayVehicleInfo();
+            }
+            else if (i_Choice == "9")
+            {
+                keepRunning = false;
+            }
+            else { Console.WriteLine("Invalid option Try again"); }
 
             return keepRunning;
         }
@@ -67,105 +95,146 @@ namespace Ex03.ConsoleUI
         {
             try
             {
-                // Usage of ReadAllLines as requested in specifications
-                string[] lines = System.IO.File.ReadAllLines("Vehicles.db");
-                Console.WriteLine(string.Format("Successfully loaded {0} rows from database.\n", lines.Length));
+                DatabaseLoader.LoadVehiclesFromFile("VehiclesDB.txt", m_Manager);
+                Console.WriteLine("Database Successfully loaded");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                Console.WriteLine("Database file 'Vehicles.db' not found in current folder.\n");
+                Console.WriteLine(ex.Message);
             }
         }
 
         private void insertNewVehicle()
         {
             Console.Write("Enter license plate number: ");
-            string license = Console.ReadLine();
+            string licensePlateNumber = Console.ReadLine();
 
-            if (m_Manager.IsVehicleInGarage(license))
+            if (m_Manager.IsVehicleInGarage(licensePlateNumber))
             {
-                m_Manager.ChangeVehicleStatus(license, eVehicleStatus.InRepair);
-                Console.WriteLine("Vehicle already exists. Status changed back to 'InRepair'.\n");
+                m_Manager.ChangeVehicleStatus(licensePlateNumber, eVehicleStatus.InRepair);
+                Console.WriteLine("Vehicle already exists");
             }
             else
             {
                 Console.Write("Enter owner name: ");
-                string owner = Console.ReadLine();
+                string ownerName = Console.ReadLine();
+
                 Console.Write("Enter owner phone: ");
-                string phone = Console.ReadLine();
+                string phoneOfOwner = Console.ReadLine();
+
                 Console.Write("Enter model name: ");
-                string model = Console.ReadLine();
+                string modelOfVehicle = Console.ReadLine();
 
                 Console.WriteLine("Select Vehicle Type:\n1. Fuel Car\n2. Electric Car\n3. Fuel Motorcycle\n4. Electric Motorcycle\n5. Truck");
                 string typeChoice = Console.ReadLine();
 
-                Vehicle vehicle = null;
-                // Here we call the compiler factory wrapper or custom allocation object instantiation
-                if (typeChoice == "1") { vehicle = new FuelCar(model, license); }
-                else if (typeChoice == "2") { vehicle = new ElectricCar(model, license); }
-                else if (typeChoice == "3") { vehicle = new FuelMotorcycle(model, license); }
-                else if (typeChoice == "4") { vehicle = new ElectricMotorcycle(model, license); }
-                else if (typeChoice == "5") { vehicle = new Truck(model, license); }
+                string vehicleTypeString = string.Empty;
+
+                if (typeChoice == "1")
+                {
+                    vehicleTypeString = "FuelCar";
+                }
+                else if (typeChoice == "2")
+                {
+                    vehicleTypeString = "ElectricCar";
+                }
+                else if (typeChoice == "3")
+                {
+                    vehicleTypeString = "FuelMotorcycle";
+                }
+                else if (typeChoice == "4")
+                {
+                    vehicleTypeString = "ElectricMotorcycle";
+                }
+                else if (typeChoice == "5")
+                {
+                    vehicleTypeString = "FuelTruck";
+                }
+
+                Vehicle vehicle = VehicleCreator.CreateVehicle(vehicleTypeString, licensePlateNumber, modelOfVehicle);
 
                 if (vehicle != null)
                 {
                     Dictionary<string, string> properties = collectProperties(typeChoice);
                     vehicle.SetSpecificProperties(properties);
-                    m_Manager.AddNewVehicleRecord(owner, phone, vehicle);
-                    Console.WriteLine("Vehicle registered successfully!\n");
+                    m_Manager.AddNewVehicleRecord(ownerName, phoneOfOwner, vehicle);
+                    Console.WriteLine("Vehicle registered successfully");
+                }
+                else
+                {
+                    Console.WriteLine("Invalid vehicle type selected");
                 }
             }
         }
 
         private Dictionary<string, string> collectProperties(string i_TypeChoice)
         {
-            Dictionary<string, string> props = new Dictionary<string, string>();
+            Dictionary<string, string> vehicleInfo = new Dictionary<string, string>();
 
             Console.Write("Enter wheel manufacturer name: ");
-            props.Add("WheelManufacturer", Console.ReadLine());
+            vehicleInfo.Add("WheelManufacturer", Console.ReadLine());
+
             Console.Write("Enter current air pressure for all wheels: ");
-            props.Add("WheelPressure", Console.ReadLine());
+            vehicleInfo.Add("WheelPressure", Console.ReadLine());
+
             Console.Write("Enter current energy balance status (Liters/Hours): ");
-            props.Add("CurrentEnergy", Console.ReadLine());
+            vehicleInfo.Add("CurrentEnergy", Console.ReadLine());
 
             if (i_TypeChoice == "1" || i_TypeChoice == "2")
             {
                 Console.Write("Enter color (Red, Yellow, Black, Silver): ");
-                props.Add("Color", Console.ReadLine());
+                vehicleInfo.Add("Color", Console.ReadLine());
+
                 Console.Write("Enter total number of doors: ");
-                props.Add("DoorsCount", Console.ReadLine());
+                vehicleInfo.Add("DoorsCount", Console.ReadLine());
             }
             else if (i_TypeChoice == "3" || i_TypeChoice == "4")
             {
                 Console.Write("Enter license type (A, A2, B1, AB): ");
-                props.Add("LicenseType", Console.ReadLine());
+                vehicleInfo.Add("LicenseType", Console.ReadLine());
+
                 Console.Write("Enter engine total volume (cc): ");
-                props.Add("EngineVolume", Console.ReadLine());
+                vehicleInfo.Add("EngineVolume", Console.ReadLine());
             }
             else if (i_TypeChoice == "5")
             {
                 Console.Write("Is cargo cooled? (true/false): ");
-                props.Add("IsCooledCargo", Console.ReadLine());
-                Console.Write("Enter total cargo capacity weight/volume: ");
-                props.Add("CargoVolume", Console.ReadLine());
+                vehicleInfo.Add("IsCooledCargo", Console.ReadLine());
+
+                Console.Write("Enter total cargo capacity volume: ");
+                vehicleInfo.Add("CargoVolume", Console.ReadLine());
             }
 
-            return props;
+            return vehicleInfo;
         }
 
         private void displayLicenses()
         {
             Console.WriteLine("Filter status? 1. InRepair, 2. Repaired, 3. Paid, 4. None");
-            string ans = Console.ReadLine();
-            eVehicleStatus? filter = null;
+            string answerFromUser = Console.ReadLine();
 
-            if (ans == "1") { filter = eVehicleStatus.InRepair; }
-            else if (ans == "2") { filter = eVehicleStatus.Repaired; }
-            else if (ans == "3") { filter = eVehicleStatus.Paid; }
+            List<string> listOfLicensePlates;
 
-            List<string> list = m_Manager.GetLicenseNumbers(filter);
-            Console.WriteLine("--- Registered Licenses ---");
-            foreach (string license in list)
+            if (answerFromUser == "1")
+            {
+                listOfLicensePlates = m_Manager.GetLicenseNumbersByStatus(eVehicleStatus.InRepair);
+            }
+            else if (answerFromUser == "2")
+            {
+                listOfLicensePlates = m_Manager.GetLicenseNumbersByStatus(eVehicleStatus.Repaired);
+            }
+            else if (answerFromUser == "3")
+            {
+                listOfLicensePlates = m_Manager.GetLicenseNumbersByStatus(eVehicleStatus.Paid);
+            }
+            else
+            {
+                listOfLicensePlates = m_Manager.GetAllLicenseNumbers();
+            }
+
+            Console.WriteLine("Registered Licenses");
+
+            foreach (string license in listOfLicensePlates)
             {
                 Console.WriteLine(license);
             }
@@ -175,70 +244,124 @@ namespace Ex03.ConsoleUI
         private void changeStatus()
         {
             Console.Write("Enter license plate: ");
-            string lic = Console.ReadLine();
-            Console.WriteLine("Select new status:\n1. InRepair\n2. Repaired\n3. Paid");
-            string stat = Console.ReadLine();
+            string licensePlateNumber = Console.ReadLine();
 
-            eVehicleStatus newStatus = (eVehicleStatus)(int.Parse(stat) - 1);
-            m_Manager.ChangeVehicleStatus(lic, newStatus);
-            Console.WriteLine("Status changed successfully.\n");
+            Console.WriteLine("DEBUG: Keys in system: " + string.Join(", ", m_Manager.Records.Keys));
+
+            Console.WriteLine("Select new status:\n1. InRepair\n2. Repaired\n3. Paid");
+            string statusChoiceFromUser = Console.ReadLine();
+
+            eVehicleStatus newVehicleStatus = eVehicleStatus.InRepair;
+
+            if (statusChoiceFromUser == "1")
+            {
+                newVehicleStatus = eVehicleStatus.InRepair;
+            }
+            else if (statusChoiceFromUser == "2")
+            {
+                newVehicleStatus = eVehicleStatus.Repaired;
+            }
+            else if (statusChoiceFromUser == "3")
+            {
+                newVehicleStatus = eVehicleStatus.Paid;
+            }
+            else
+            {
+                Console.WriteLine("Invalid status choice");
+                return;
+            }
+            m_Manager.ChangeVehicleStatus(licensePlateNumber, newVehicleStatus);
+            Console.WriteLine("Status changed successfully");
         }
 
         private void inflateToMax()
         {
             Console.Write("Enter license plate: ");
-            string lic = Console.ReadLine();
-            m_Manager.InflateVehicleWheelsToMax(lic);
-            Console.WriteLine("All wheels inflated to maximum specifications.\n");
+            string licensePlateNumber = Console.ReadLine();
+
+            m_Manager.InflateVehicleWheelsToMax(licensePlateNumber);
+
+            Console.WriteLine("All wheels inflated to maximum specifications");
         }
 
         private void refuel()
         {
             Console.Write("Enter license plate: ");
-            string lic = Console.ReadLine();
-            Console.WriteLine("Select fuel type:\n1. Soler\n2. Octan95\n3. Octan96\n4. Octan98");
-            eFuelType fuel = (eFuelType)(int.Parse(Console.ReadLine()) - 1);
-            Console.Write("Enter amount of liters to add: ");
-            float amount = float.Parse(Console.ReadLine());
+            string licensePlateNumber = Console.ReadLine();
 
-            m_Manager.RefuelVehicle(lic, fuel, amount);
-            Console.WriteLine("Refueling complete.\n");
+            Console.WriteLine("Select fuel type:\n1. Soler\n2. Octan95\n3. Octan96\n4. Octan98");
+            string fuelChoiceFromUser = Console.ReadLine();
+
+            eFuelType selectedFuelType = eFuelType.Soler;
+
+            if (fuelChoiceFromUser == "1")
+            {
+                selectedFuelType = eFuelType.Soler;
+            }
+            else if (fuelChoiceFromUser == "2")
+            {
+                selectedFuelType = eFuelType.Octan95;
+            }
+            else if (fuelChoiceFromUser == "3")
+            {
+                selectedFuelType = eFuelType.Octan96;
+            }
+            else if (fuelChoiceFromUser == "4")
+            {
+                selectedFuelType = eFuelType.Octan98;
+            }
+            else
+            {
+                Console.WriteLine("Invalid fuel type selection");
+                return;
+            }
+
+            Console.Write("Enter amount of liters to add: ");
+            string amountInput = Console.ReadLine();
+            float amountOfLitersToAdd = float.Parse(amountInput);
+
+            m_Manager.RefuelVehicle(licensePlateNumber, selectedFuelType, amountOfLitersToAdd);
+
+            Console.WriteLine("Refueling complete");
         }
 
         private void charge()
         {
             Console.Write("Enter license plate: ");
-            string lic = Console.ReadLine();
-            Console.Write("Enter duration of charge in minutes: ");
-            float mins = float.Parse(Console.ReadLine());
+            string licensePlateNumber = Console.ReadLine();
 
-            m_Manager.ChargeVehicle(lic, mins);
-            Console.WriteLine("Charging cycle completed successfully.\n");
+            Console.Write("Enter duration of charge in minutes: ");
+            string minutesInput = Console.ReadLine();
+
+            float chargeDurationInMinutes = float.Parse(minutesInput);
+
+            m_Manager.ChargeVehicle(licensePlateNumber, chargeDurationInMinutes);
+
+            Console.WriteLine("Charging cycle completed successfully");
         }
 
         private void displayVehicleInfo()
         {
             Console.Write("Enter license plate: ");
-            string lic = Console.ReadLine();
+            string licensePlateNumber = Console.ReadLine();
 
-            if (!m_Manager.Records.ContainsKey(lic))
+            if (!m_Manager.Records.ContainsKey(licensePlateNumber))
             {
-                Console.WriteLine("Vehicle record not found.\n");
+                Console.WriteLine("Vehicle record not found");
             }
             else
             {
-                GarageRecord rec = m_Manager.Records[lic];
-                Vehicle v = rec.Vehicle;
+                GarageRecord garageRecord = m_Manager.Records[licensePlateNumber];
+                Vehicle vehicle = garageRecord.Vehicle;
 
-                Console.WriteLine("\n--- Detailed Vehicle Data Card ---");
-                Console.WriteLine(string.Format("License Plate: {0}", v.LicenseNumber));
-                Console.WriteLine(string.Format("Model Family Name: {0}", v.ModelName));
-                Console.WriteLine(string.Format("Owner Private Name: {0}", rec.OwnerName));
-                Console.WriteLine(string.Format("Garage Process Status: {0}", rec.Status));
-                Console.WriteLine(string.Format("Remaining Energy Level: {0:F2}%", v.EnergyPercentageRemaining));
-                Console.WriteLine(string.Format("Total Wheels Installed: {0}", v.Wheels.Count));
-                Console.WriteLine(string.Format("Sample Wheel Pressure: {0} PSI (Max: {1})", v.Wheels[0].CurrentAirPressure, v.Wheels[0].MaxAirPressure));
-                Console.WriteLine("----------------------------------\n");
+                Console.WriteLine("Detailed Vehicle Data Card");
+                Console.WriteLine($"License Plate: {vehicle.LicenseNumber}");
+                Console.WriteLine($"Model Family Name: {vehicle.ModelName}");
+                Console.WriteLine($"Owner Private Name: {garageRecord.OwnerName}");
+                Console.WriteLine($"Garage Process Status: {garageRecord.Status}");
+                Console.WriteLine($"Remaining Energy Level: {vehicle.EnergyPercentageRemaining:F2}%");
+                Console.WriteLine($"Total Wheels Installed: {vehicle.Wheels.Count}");
+                Console.WriteLine($"Sample Wheel Pressure: {vehicle.Wheels[0].CurrentAirPressure} PSI (Max: {vehicle.Wheels[0].MaxAirPressure})");
             }
         }
     }

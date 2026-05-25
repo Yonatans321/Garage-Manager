@@ -51,7 +51,7 @@
     <Compile Include="GarageRecord.cs" />
     <Compile Include="ValueRangeExeption.cs" />
     <Compile Include="Vehicle.cs" />
-    <Compile Include="VehiclesCreator.cs" />
+    <Compile Include="VehicleCreator.cs" />
     <Compile Include="Wheel.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

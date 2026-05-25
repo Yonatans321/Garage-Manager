@@ -71,7 +71,7 @@ namespace Ex03.GarageLogic
         {
             if (!IsVehicleInGarage(i_LicenseNumber))
             {
-                throw new ArgumentException("Vehicle not found"); 
+                throw new ArgumentException("Vehicle not found in garage"); 
             }
 
             m_Records[i_LicenseNumber].Vehicle.InflateWheelsToMax();
@@ -81,7 +81,7 @@ namespace Ex03.GarageLogic
         {
             if (!IsVehicleInGarage(i_LicenseNumber))
             {
-                throw new ArgumentException("Vehicle not found"); 
+                throw new ArgumentException("Vehicle not found in garage"); 
             }
            
             m_Records[i_LicenseNumber].Vehicle.Refuel(i_AmountOfFuel, i_FuelType);
@@ -91,7 +91,7 @@ namespace Ex03.GarageLogic
         {
             if (!IsVehicleInGarage(i_LicenseNumber))
             {
-                throw new ArgumentException("Vehicle not found.");
+                throw new ArgumentException("Vehicle not found in garage");
             }
 
             float hoursToCharge = i_MinutesToCharge / 60f;

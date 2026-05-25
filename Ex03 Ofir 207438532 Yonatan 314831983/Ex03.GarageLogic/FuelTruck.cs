@@ -8,7 +8,7 @@ namespace Ex03.GarageLogic
 {
     public class FuelTruck : Vehicle
     {
-        private bool m_IsRefrigerated;
+        private bool m_IsCooledCargo;
         private float m_CargoVolume;
         private FuelSystem m_FuelSystem;
 
@@ -26,7 +26,7 @@ namespace Ex03.GarageLogic
         public override void SetSpecificProperties(Dictionary<string, string> i_Properties)
         {
 
-            m_IsRefrigerated = bool.Parse(i_Properties["IsRefrigerated"]);
+            m_IsCooledCargo = bool.Parse(i_Properties["IsCooledCargo"]);
             m_CargoVolume = float.Parse(i_Properties["CargoVolume"]);
             m_FuelSystem.CurrentFuelAmount = float.Parse(i_Properties["CurrentEnergy"]);
             m_EnergyPercentageRemaining = (m_FuelSystem.CurrentFuelAmount / m_FuelSystem.MaxFuelAmount) * 100;
@@ -50,7 +50,7 @@ namespace Ex03.GarageLogic
         {
             get
             {
-                return m_IsRefrigerated;
+                return m_IsCooledCargo;
             }
         }
 
