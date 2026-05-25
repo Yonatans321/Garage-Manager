@@ -39,14 +39,19 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ElectricMotorcycle.cs" />
+    <Compile Include="FuelCar.cs" />
+    <Compile Include="ElectricCar.cs" />
     <Compile Include="ElectricSystem.cs" />
+    <Compile Include="FuelMotorcycle.cs" />
     <Compile Include="FuelSystem.cs" />
+    <Compile Include="FuelTruck.cs" />
     <Compile Include="GarageEnums.cs" />
     <Compile Include="GarageManager.cs" />
+    <Compile Include="GarageRecord.cs" />
     <Compile Include="ValueRangeExeption.cs" />
     <Compile Include="Vehicle.cs" />
     <Compile Include="VehiclesCreator.cs" />
-    <Compile Include="VehiclesSubclasses.cs" />
     <Compile Include="Wheel.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

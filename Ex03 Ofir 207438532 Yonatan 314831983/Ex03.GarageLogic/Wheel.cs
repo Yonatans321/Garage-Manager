@@ -37,7 +37,7 @@ namespace Ex03.GarageLogic
                 }
                 else
                 {
-                    throw new ValueRangeException(0, m_MaxAirPressure - m_CurrentAirPressure, "Cannot inflate over the maximum pressure");
+                    throw new ValueRangeException(0, m_MaxAirPressure - m_CurrentAirPressure);
                 }
             }
 
