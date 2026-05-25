@@ -59,5 +59,16 @@ namespace Ex03.GarageLogic
                 wheel.Inflate(airToAdd);
             }
         }
+
+        public virtual void Refuel(float i_Amount, eFuelType i_FuelType)
+        {
+            throw new ArgumentException("This vehicle does not support fuel.");
+        }
+
+        public virtual void Charge(float i_HoursToCharge)
+        {
+            throw new ArgumentException("This vehicle does not support electricity.");
+        }
+
     }
 }
