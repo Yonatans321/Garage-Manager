@@ -158,6 +158,7 @@ namespace Ex03.ConsoleUI
                     Dictionary<string, string> properties = collectProperties(typeChoice);
                     vehicle.SetSpecificProperties(properties);
                     m_Manager.AddNewVehicleRecord(ownerName, phoneOfOwner, vehicle);
+
                     Console.WriteLine("Vehicle registered successfully");
                 }
                 else
