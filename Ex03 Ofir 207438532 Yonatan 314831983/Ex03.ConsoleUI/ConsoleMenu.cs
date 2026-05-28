@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 
-
 namespace Ex03.ConsoleUI
 {
     public class ConsoleMenu
@@ -16,14 +15,14 @@ namespace Ex03.ConsoleUI
 
         public void Run()
         {
-            bool isRunning = true;
-            while (isRunning)
+            bool isMenuRunning = true;
+            while (isMenuRunning)
             {
                 printMenuOptions();
-                string choice = Console.ReadLine();
+                string choiceFromUser = Console.ReadLine();
                 try
                 {
-                    isRunning = handleChoice(choice);
+                    isMenuRunning = handleChoice(choiceFromUser);
                 }
                 catch (Exception ex)
                 {
@@ -86,7 +85,10 @@ namespace Ex03.ConsoleUI
             {
                 keepRunning = false;
             }
-            else { Console.WriteLine("Invalid option Try again"); }
+            else
+            {
+                Console.WriteLine("Invalid option. Try again.");
+            }
 
             return keepRunning;
         }
@@ -96,7 +98,7 @@ namespace Ex03.ConsoleUI
             try
             {
                 DatabaseLoader.LoadVehiclesFromFile("VehiclesDB.txt", m_Manager);
-                Console.WriteLine("Database Successfully loaded");
+                Console.WriteLine("Database successfully loaded.");
             }
             catch (Exception ex)
             {
@@ -112,7 +114,7 @@ namespace Ex03.ConsoleUI
             if (m_Manager.IsVehicleInGarage(licensePlateNumber))
             {
                 m_Manager.ChangeVehicleStatus(licensePlateNumber, eVehicleStatus.InRepair);
-                Console.WriteLine("Vehicle already exists");
+                Console.WriteLine("Vehicle already exists in garage.");
             }
             else
             {
