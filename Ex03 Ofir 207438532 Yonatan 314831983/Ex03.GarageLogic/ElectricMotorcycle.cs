@@ -18,6 +18,7 @@ namespace Ex03.GarageLogic
         public override void Charge(float i_HoursToCharge)
         {
             m_ElectricSystem.ChargeBattery(i_HoursToCharge);
+            m_EnergyPercentageRemaining = (m_ElectricSystem.RemainingBatteryHours / m_ElectricSystem.MaxBatteryHours) * 100f;
         }
 
         public override void SetSpecificProperties(Dictionary<string, string> i_Properties)
@@ -25,7 +26,7 @@ namespace Ex03.GarageLogic
             m_LicenseType = (eLicenseType)Enum.Parse(typeof(eLicenseType), i_Properties["LicenseType"]);
             m_EngineVolume = int.Parse(i_Properties["EngineVolume"]);
             m_ElectricSystem.RemainingBatteryHours = float.Parse(i_Properties["CurrentEnergy"]);
-            m_EnergyPercentageRemaining = (m_ElectricSystem.RemainingBatteryHours / m_ElectricSystem.MaxBatteryHours) * 100;
+            m_EnergyPercentageRemaining = (m_ElectricSystem.RemainingBatteryHours / m_ElectricSystem.MaxBatteryHours) * 100f;
 
             for (int i = 1; i <= 2; i++)
             {

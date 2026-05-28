@@ -19,6 +19,7 @@ namespace Ex03.GarageLogic
         public override void Refuel(float i_AmountToAdd, eFuelType i_FuelType)
         {
             m_FuelSystem.Refuel(i_AmountToAdd, i_FuelType);
+            m_EnergyPercentageRemaining = (m_FuelSystem.CurrentFuelAmount / m_FuelSystem.MaxFuelAmount) * 100f;
         }
 
         public override void SetSpecificProperties(Dictionary<string, string> i_Properties)
@@ -26,7 +27,7 @@ namespace Ex03.GarageLogic
             m_LicenseType = (eLicenseType)Enum.Parse(typeof(eLicenseType), i_Properties["LicenseType"]);
             m_EngineVolume = int.Parse(i_Properties["EngineVolume"]);
             m_FuelSystem.CurrentFuelAmount = float.Parse(i_Properties["CurrentEnergy"]);
-            m_EnergyPercentageRemaining = (m_FuelSystem.CurrentFuelAmount / m_FuelSystem.MaxFuelAmount) * 100;
+            m_EnergyPercentageRemaining = (m_FuelSystem.CurrentFuelAmount / m_FuelSystem.MaxFuelAmount) * 100f;
 
             for (int i = 1; i <= 2; i++)
             {

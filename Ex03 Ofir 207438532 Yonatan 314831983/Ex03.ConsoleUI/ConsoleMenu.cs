@@ -247,8 +247,6 @@ namespace Ex03.ConsoleUI
             Console.Write("Enter license plate: ");
             string licensePlateNumber = Console.ReadLine();
 
-            Console.WriteLine("DEBUG: Keys in system: " + string.Join(", ", m_Manager.Records.Keys));
-
             Console.WriteLine("Select new status:\n1. InRepair\n2. Repaired\n3. Paid");
             string statusChoiceFromUser = Console.ReadLine();
 
@@ -345,24 +343,92 @@ namespace Ex03.ConsoleUI
         {
             Console.Write("Enter license plate: ");
             string licensePlateNumber = Console.ReadLine();
+            bool isVehicleFound = m_Manager.Records.ContainsKey(licensePlateNumber);
 
-            if (!m_Manager.Records.ContainsKey(licensePlateNumber))
-            {
-                Console.WriteLine("Vehicle record not found");
-            }
-            else
+            if (isVehicleFound)
             {
                 GarageRecord garageRecord = m_Manager.Records[licensePlateNumber];
                 Vehicle vehicle = garageRecord.Vehicle;
+                int wheelNumber = 1;
 
                 Console.WriteLine("Detailed Vehicle Data Card");
-                Console.WriteLine($"License Plate: {vehicle.LicenseNumber}");
-                Console.WriteLine($"Model Family Name: {vehicle.ModelName}");
-                Console.WriteLine($"Owner Private Name: {garageRecord.OwnerName}");
-                Console.WriteLine($"Garage Process Status: {garageRecord.Status}");
-                Console.WriteLine($"Remaining Energy Level: {vehicle.EnergyPercentageRemaining:F2}%");
-                Console.WriteLine($"Total Wheels Installed: {vehicle.Wheels.Count}");
-                Console.WriteLine($"Sample Wheel Pressure: {vehicle.Wheels[0].CurrentAirPressure} PSI (Max: {vehicle.Wheels[0].MaxAirPressure})");
+                Console.WriteLine(string.Format("License Plate: {0}", vehicle.LicenseNumber));
+                Console.WriteLine(string.Format("Model Name: {0}", vehicle.ModelName));
+                Console.WriteLine(string.Format("Owner Name: {0}", garageRecord.OwnerName));
+                Console.WriteLine(string.Format("Owner Phone: {0}", garageRecord.OwnerPhone));
+                Console.WriteLine(string.Format("Garage Status: {0}", garageRecord.Status));
+                Console.WriteLine(string.Format("Remaining Energy Level: {0:F2}%", vehicle.EnergyPercentageRemaining));
+
+                Console.WriteLine("Wheels:");
+                foreach (Wheel wheel in vehicle.Wheels)
+                {
+                    Console.WriteLine(
+                        string.Format(
+                            "  Wheel #{0}: Manufacturer={1}, CurrentPressure={2:F2}, MaxPressure={3:F2}",
+                            wheelNumber,
+                            wheel.ManufacturerName,
+                            wheel.CurrentAirPressure,
+                            wheel.MaxAirPressure));
+                    wheelNumber++;
+                }
+
+                if (vehicle is FuelCar fuelCar)
+                {
+                    Console.WriteLine(string.Format("Fuel Type: {0}", fuelCar.Fuel.FuelType));
+                    Console.WriteLine(
+                        string.Format(
+                            "Fuel Status: {0:F2}/{1:F2} Liters",
+                            fuelCar.Fuel.CurrentFuelAmount,
+                            fuelCar.Fuel.MaxFuelAmount));
+                    Console.WriteLine(string.Format("Car Color: {0}", fuelCar.Color));
+                    Console.WriteLine(string.Format("Doors Count: {0}", fuelCar.DoorsCount));
+                }
+                else if (vehicle is ElectricCar electricCar)
+                {
+                    Console.WriteLine(
+                        string.Format(
+                            "Battery Status: {0:F2}/{1:F2} Hours",
+                            electricCar.Electric.RemainingBatteryHours,
+                            electricCar.Electric.MaxBatteryHours));
+                    Console.WriteLine(string.Format("Car Color: {0}", electricCar.Color));
+                    Console.WriteLine(string.Format("Doors Count: {0}", electricCar.DoorsCount));
+                }
+                else if (vehicle is FuelMotorcycle fuelMotorcycle)
+                {
+                    Console.WriteLine(string.Format("Fuel Type: {0}", fuelMotorcycle.Fuel.FuelType));
+                    Console.WriteLine(
+                        string.Format(
+                            "Fuel Status: {0:F2}/{1:F2} Liters",
+                            fuelMotorcycle.Fuel.CurrentFuelAmount,
+                            fuelMotorcycle.Fuel.MaxFuelAmount));
+                    Console.WriteLine(string.Format("License Type: {0}", fuelMotorcycle.License));
+                    Console.WriteLine(string.Format("Engine Volume: {0} cc", fuelMotorcycle.EngineVolume));
+                }
+                else if (vehicle is ElectricMotorcycle electricMotorcycle)
+                {
+                    Console.WriteLine(
+                        string.Format(
+                            "Battery Status: {0:F2}/{1:F2} Hours",
+                            electricMotorcycle.Electric.RemainingBatteryHours,
+                            electricMotorcycle.Electric.MaxBatteryHours));
+                    Console.WriteLine(string.Format("License Type: {0}", electricMotorcycle.License));
+                    Console.WriteLine(string.Format("Engine Volume: {0} cc", electricMotorcycle.EngineVolume));
+                }
+                else if (vehicle is FuelTruck fuelTruck)
+                {
+                    Console.WriteLine(string.Format("Fuel Type: {0}", fuelTruck.Fuel.FuelType));
+                    Console.WriteLine(
+                        string.Format(
+                            "Fuel Status: {0:F2}/{1:F2} Liters",
+                            fuelTruck.Fuel.CurrentFuelAmount,
+                            fuelTruck.Fuel.MaxFuelAmount));
+                    Console.WriteLine(string.Format("Is Refrigerated Cargo: {0}", fuelTruck.IsRefrigerated));
+                    Console.WriteLine(string.Format("Cargo Volume: {0:F2}", fuelTruck.CargoVolume));
+                }
+            }
+            else
+            {
+                Console.WriteLine("Vehicle record not found");
             }
         }
     }
