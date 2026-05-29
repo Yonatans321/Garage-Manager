@@ -22,6 +22,8 @@ namespace Ex03.ConsoleUI
                 printMenuOptions();
                 string userChoice = Console.ReadLine();
 
+                Console.WriteLine();
+
                 try
                 {
                     isRunning = handleChoice(userChoice);
@@ -30,6 +32,8 @@ namespace Ex03.ConsoleUI
                 {
                     Console.WriteLine(ex.Message);
                 }
+                Console.WriteLine();
+               
             }
         }
 
@@ -99,7 +103,7 @@ namespace Ex03.ConsoleUI
         {
             try
             {
-                DatabaseLoader.LoadVehiclesFromFile("Vehicles.db", m_Manager);
+                DatabaseLoader.LoadVehiclesFromFile("VehiclesDB.txt", m_Manager);
                 Console.WriteLine("Database loaded successfully");
             }
             catch (Exception ex)

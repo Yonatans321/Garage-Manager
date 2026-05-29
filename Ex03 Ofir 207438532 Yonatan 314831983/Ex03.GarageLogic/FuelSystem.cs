@@ -19,7 +19,7 @@ namespace Ex03.GarageLogic
             if (i_FuelType != m_FuelType)
             {
                 throw new ArgumentException(
-                    string.Format("Incorrect fuel type. Expected {0}, but got {1}.", m_FuelType, i_FuelType));
+                    string.Format("Incorrect fuel type. Expected {0} but got {1}.", m_FuelType, i_FuelType));
             }
 
             if (i_AmountToAdd < 0)

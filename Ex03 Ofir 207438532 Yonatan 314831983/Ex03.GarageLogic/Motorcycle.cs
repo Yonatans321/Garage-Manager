@@ -59,5 +59,21 @@ namespace Ex03.GarageLogic
 
             return lines;
         }
+
+        public eLicenseType License
+        {
+            get
+            {
+                return m_LicenseType;
+            }
+        }
+
+        public int EngineVolume
+        {
+            get
+            {
+                return m_EngineVolume;
+            }
+        }
     }
 }

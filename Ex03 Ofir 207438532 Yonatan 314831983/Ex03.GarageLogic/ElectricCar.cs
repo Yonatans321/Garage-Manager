@@ -50,23 +50,6 @@ namespace Ex03.GarageLogic
                 return m_ElectricSystem;
             }
         }
-
-        public eCarColor Color
-        {
-            get
-            {
-                return m_Color;
-            }
-        }
-
-        public int DoorsCount
-        {
-            get
-            {
-                return m_DoorsCount;
-            }
-        }
-
         private void setEnergyPercent(float i_EnergyPercent)
         {
             if (i_EnergyPercent < 0 || i_EnergyPercent > 100)

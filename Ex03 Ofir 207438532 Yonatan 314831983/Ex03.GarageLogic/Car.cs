@@ -64,5 +64,21 @@ namespace Ex03.GarageLogic
 
             return lines;
         }
+
+        public eCarColor Color
+        {
+            get
+            {
+                return m_Color;
+            }
+        }
+
+        public int DoorsCount
+        {
+            get
+            {
+                return m_DoorsCount;
+            }
+        }
     }
 }
