@@ -3,10 +3,8 @@ using System.Collections.Generic;
 
 namespace Ex03.GarageLogic
 {
-    public class FuelCar : Vehicle
+    public class FuelCar : Car
     {
-        private eCarColor m_Color;
-        private int m_DoorsCount;
         private FuelSystem m_FuelSystem;
 
         public FuelCar(string i_LicenseNumber, string i_ModelName)
@@ -14,37 +12,39 @@ namespace Ex03.GarageLogic
         {
             m_FuelSystem = new FuelSystem(eFuelType.Octan95, 51f);
         }
+
         public override void Refuel(float i_AmountToAdd, eFuelType i_FuelType)
         {
             m_FuelSystem.Refuel(i_AmountToAdd, i_FuelType);
             m_EnergyPercentageRemaining = (m_FuelSystem.CurrentFuelAmount / m_FuelSystem.MaxFuelAmount) * 100f;
         }
-        
+
         public override void SetSpecificProperties(Dictionary<string, string> i_Properties)
         {
             float energyPercent = float.Parse(i_Properties["CurrentEnergy"]);
 
-            m_Color = (eCarColor)Enum.Parse(typeof(eCarColor), i_Properties["Color"]);
-            m_DoorsCount = int.Parse(i_Properties["DoorsCount"]);
-
-            if (m_DoorsCount != 2 && m_DoorsCount != 3 && m_DoorsCount != 4 && m_DoorsCount != 5)
-            {
-                throw new ArgumentException("Invalid number of doors");
-            }
-
-            if (energyPercent < 0 || energyPercent > 100)
-            {
-                throw new ValueRangeException(0, 100);
-            }
-
-            m_EnergyPercentageRemaining = energyPercent;
+            setCarProperties(i_Properties);
+            setEnergyPercent(energyPercent);
             m_FuelSystem.CurrentFuelAmount = (m_FuelSystem.MaxFuelAmount * energyPercent) / 100f;
-
-            for (int i = 1; i <= 5; i++)
-            {
-                m_Wheels.Add(new Wheel(i_Properties["WheelManufacturer"], float.Parse(i_Properties["WheelPressure"]), 31f));
-            }
+            addCarWheels(i_Properties);
         }
+
+        public override List<string> GetVehicleDetailsLines()
+        {
+            List<string> lines = new List<string>();
+
+            lines.Add(string.Format("Fuel Type: {0}", m_FuelSystem.FuelType));
+            lines.Add(
+                string.Format(
+                    "Fuel Status: {0:F2}/{1:F2} Liters",
+                    m_FuelSystem.CurrentFuelAmount,
+                    m_FuelSystem.MaxFuelAmount));
+
+            lines.AddRange(getCarDetailLines());
+
+            return lines;
+        }
+
         public FuelSystem Fuel
         {
             get
@@ -68,6 +68,15 @@ namespace Ex03.GarageLogic
                 return m_DoorsCount;
             }
         }
+
+        private void setEnergyPercent(float i_EnergyPercent)
+        {
+            if (i_EnergyPercent < 0 || i_EnergyPercent > 100)
+            {
+                throw new ValueRangeException(0, 100);
+            }
+
+            m_EnergyPercentageRemaining = i_EnergyPercent;
+        }
     }
-    
 }

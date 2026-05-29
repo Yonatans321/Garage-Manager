@@ -1,16 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 
-
 namespace Ex03.GarageLogic
 {
-    public class ElectricCar : Vehicle
+    public class ElectricCar : Car
     {
-        private eCarColor m_Color;
-        private int m_DoorsCount;
         private ElectricSystem m_ElectricSystem;
 
-        public ElectricCar(string i_LicenseNumber, string i_ModelName) 
+        public ElectricCar(string i_LicenseNumber, string i_ModelName)
             : base(i_LicenseNumber, i_ModelName)
         {
             m_ElectricSystem = new ElectricSystem(4.6f);
@@ -26,26 +23,24 @@ namespace Ex03.GarageLogic
         {
             float energyPercent = float.Parse(i_Properties["CurrentEnergy"]);
 
-            m_Color = (eCarColor)Enum.Parse(typeof(eCarColor), i_Properties["Color"]);
-            m_DoorsCount = int.Parse(i_Properties["DoorsCount"]);
-
-            if (m_DoorsCount != 2 && m_DoorsCount != 3 && m_DoorsCount != 4 && m_DoorsCount != 5)
-            {
-                throw new ArgumentException("Invalid number of doors");
-            }
-
-            if (energyPercent < 0 || energyPercent > 100)
-            {
-                throw new ValueRangeException(0, 100);
-            }
-
-            m_EnergyPercentageRemaining = energyPercent;
+            setCarProperties(i_Properties);
+            setEnergyPercent(energyPercent);
             m_ElectricSystem.RemainingBatteryHours = (m_ElectricSystem.MaxBatteryHours * energyPercent) / 100f;
+            addCarWheels(i_Properties);
+        }
 
-            for (int i = 1; i <= 5; i++)
-            {
-                m_Wheels.Add(new Wheel(i_Properties["WheelManufacturer"], float.Parse(i_Properties["WheelPressure"]), 31f));
-            }
+        public override List<string> GetVehicleDetailsLines()
+        {
+            List<string> lines = new List<string>();
+
+            lines.Add(
+                string.Format(
+                    "Battery Status: {0:F2}/{1:F2} Hours",
+                    m_ElectricSystem.RemainingBatteryHours,
+                    m_ElectricSystem.MaxBatteryHours));
+            lines.AddRange(getCarDetailLines());
+
+            return lines;
         }
 
         public ElectricSystem Electric
@@ -70,6 +65,16 @@ namespace Ex03.GarageLogic
             {
                 return m_DoorsCount;
             }
+        }
+
+        private void setEnergyPercent(float i_EnergyPercent)
+        {
+            if (i_EnergyPercent < 0 || i_EnergyPercent > 100)
+            {
+                throw new ValueRangeException(0, 100);
+            }
+
+            m_EnergyPercentageRemaining = i_EnergyPercent;
         }
     }
 }

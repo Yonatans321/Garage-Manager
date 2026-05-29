@@ -21,6 +21,26 @@ namespace Ex03.GarageLogic
             m_EnergyPercentageRemaining = (m_FuelSystem.CurrentFuelAmount / m_FuelSystem.MaxFuelAmount) * 100f;
         }
 
+        public override List<string> GetAdditionalPropertyKeys()
+        {
+            List<string> keys = new List<string>();
+
+            keys.Add("IsCooledCargo");
+            keys.Add("CargoVolume");
+
+            return keys;
+        }
+
+        public override List<VehiclePropertyPrompt> GetAdditionalPropertyPrompts()
+        {
+            List<VehiclePropertyPrompt> prompts = new List<VehiclePropertyPrompt>();
+
+            prompts.Add(new VehiclePropertyPrompt("IsCooledCargo", "Is cargo cooled? (true/false): "));
+            prompts.Add(new VehiclePropertyPrompt("CargoVolume", "Enter total cargo capacity volume: "));
+
+            return prompts;
+        }
+
         public override void SetSpecificProperties(Dictionary<string, string> i_Properties)
         {
             float energyPercent = float.Parse(i_Properties["CurrentEnergy"]);
@@ -38,9 +58,27 @@ namespace Ex03.GarageLogic
 
             for (int i = 1; i <= 14; i++)
             {
-                m_Wheels.Add(new Wheel(i_Properties["WheelManufacturer"], float.Parse(i_Properties["WheelPressure"]),
+                m_Wheels.Add(new Wheel(
+                    i_Properties["WheelManufacturer"],
+                    float.Parse(i_Properties["WheelPressure"]),
                     28f));
             }
+        }
+
+        public override List<string> GetVehicleDetailsLines()
+        {
+            List<string> lines = new List<string>();
+
+            lines.Add(string.Format("Fuel Type: {0}", m_FuelSystem.FuelType));
+            lines.Add(
+                string.Format(
+                    "Fuel Status: {0:F2}/{1:F2} Liters",
+                    m_FuelSystem.CurrentFuelAmount,
+                    m_FuelSystem.MaxFuelAmount));
+            lines.Add(string.Format("Is Refrigerated Cargo: {0}", m_IsCooledCargo));
+            lines.Add(string.Format("Cargo Volume: {0:F2}", m_CargoVolume));
+
+            return lines;
         }
 
         public FuelSystem Fuel

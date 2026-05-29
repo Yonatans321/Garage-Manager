@@ -3,10 +3,8 @@ using System.Collections.Generic;
 
 namespace Ex03.GarageLogic
 {
-    public class ElectricMotorcycle : Vehicle
+    public class ElectricMotorcycle : Motorcycle
     {
-        private eLicenseType m_LicenseType;
-        private int m_EngineVolume;
         private ElectricSystem m_ElectricSystem;
 
         public ElectricMotorcycle(string i_LicenseNumber, string i_ModelName)
@@ -25,29 +23,33 @@ namespace Ex03.GarageLogic
         {
             float energyPercent = float.Parse(i_Properties["CurrentEnergy"]);
 
-            m_LicenseType = (eLicenseType)Enum.Parse(typeof(eLicenseType), i_Properties["LicenseType"]);
-            m_EngineVolume = int.Parse(i_Properties["EngineVolume"]);
-
-            if (energyPercent < 0 || energyPercent > 100)
-            {
-                throw new ValueRangeException(0, 100);
-            }
-
-            m_EnergyPercentageRemaining = energyPercent;
+            setMotorcycleProperties(i_Properties);
+            setEnergyPercent(energyPercent);
             m_ElectricSystem.RemainingBatteryHours = (m_ElectricSystem.MaxBatteryHours * energyPercent) / 100f;
-
-            for (int i = 1; i <= 2; i++)
-            {
-                m_Wheels.Add(new Wheel(i_Properties["WheelManufacturer"], float.Parse(i_Properties["WheelPressure"]), 30f));
-            }
+            addMotorcycleWheels(i_Properties);
         }
+
+        public override List<string> GetVehicleDetailsLines()
+        {
+            List<string> lines = new List<string>();
+
+            lines.Add(
+                string.Format(
+                    "Battery Status: {0:F2}/{1:F2} Hours",
+                    m_ElectricSystem.RemainingBatteryHours,
+                    m_ElectricSystem.MaxBatteryHours));
+            lines.AddRange(getMotorcycleDetailLines());
+
+            return lines;
+        }
+
         public ElectricSystem Electric
         {
             get
             {
                 return m_ElectricSystem;
             }
-        }   
+        }
 
         public eLicenseType License
         {
@@ -63,6 +65,16 @@ namespace Ex03.GarageLogic
             {
                 return m_EngineVolume;
             }
+        }
+
+        private void setEnergyPercent(float i_EnergyPercent)
+        {
+            if (i_EnergyPercent < 0 || i_EnergyPercent > 100)
+            {
+                throw new ValueRangeException(0, 100);
+            }
+
+            m_EnergyPercentageRemaining = i_EnergyPercent;
         }
     }
 }

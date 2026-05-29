@@ -99,7 +99,7 @@ namespace Ex03.ConsoleUI
         {
             try
             {
-                DatabaseLoader.LoadVehiclesFromFile("VehiclesDB.txt", m_Manager);
+                DatabaseLoader.LoadVehiclesFromFile("Vehicles.db", m_Manager);
                 Console.WriteLine("Database loaded successfully");
             }
             catch (Exception ex)
@@ -129,37 +129,13 @@ namespace Ex03.ConsoleUI
                 Console.Write("Enter model name: ");
                 string modelOfVehicle = Console.ReadLine();
 
-                Console.WriteLine("Select Vehicle Type:\n1. Fuel Car\n2. Electric Car\n3. Fuel Motorcycle\n4. Electric Motorcycle\n5. Truck");
-                string typeChoice = Console.ReadLine();
-
-                string vehicleTypeString = string.Empty;
-
-                if (typeChoice == "1")
-                {
-                    vehicleTypeString = "FuelCar";
-                }
-                else if (typeChoice == "2")
-                {
-                    vehicleTypeString = "ElectricCar";
-                }
-                else if (typeChoice == "3")
-                {
-                    vehicleTypeString = "FuelMotorcycle";
-                }
-                else if (typeChoice == "4")
-                {
-                    vehicleTypeString = "ElectricMotorcycle";
-                }
-                else if (typeChoice == "5")
-                {
-                    vehicleTypeString = "FuelTruck";
-                }
+                string vehicleTypeString = chooseVehicleType();
 
                 Vehicle vehicle = VehicleCreator.CreateVehicle(vehicleTypeString, licensePlateNumber, modelOfVehicle);
 
                 if (vehicle != null)
                 {
-                    Dictionary<string, string> properties = collectProperties(typeChoice);
+                    Dictionary<string, string> properties = collectProperties(vehicle);
                     vehicle.SetSpecificProperties(properties);
                     m_Manager.AddNewVehicleRecord(ownerName, phoneOfOwner, vehicle);
 
@@ -172,7 +148,30 @@ namespace Ex03.ConsoleUI
             }
         }
 
-        private Dictionary<string, string> collectProperties(string i_TypeChoice)
+        private string chooseVehicleType()
+        {
+            List<string> supportedTypes = VehicleCreator.SupportedTypes;
+            string vehicleTypeString = string.Empty;
+
+            Console.WriteLine("Select Vehicle Type:");
+            for (int i = 0; i < supportedTypes.Count; i++)
+            {
+                Console.WriteLine(string.Format("{0}. {1}", i + 1, supportedTypes[i]));
+            }
+
+            Console.Write("Your choice: ");
+            string typeChoice = Console.ReadLine();
+            int typeIndex;
+
+            if (int.TryParse(typeChoice, out typeIndex) && typeIndex >= 1 && typeIndex <= supportedTypes.Count)
+            {
+                vehicleTypeString = supportedTypes[typeIndex - 1];
+            }
+
+            return vehicleTypeString;
+        }
+
+        private Dictionary<string, string> collectProperties(Vehicle i_Vehicle)
         {
             Dictionary<string, string> vehicleInfo = new Dictionary<string, string>();
 
@@ -185,29 +184,10 @@ namespace Ex03.ConsoleUI
             Console.Write("Enter energy percentage (0-100): ");
             vehicleInfo.Add("CurrentEnergy", Console.ReadLine());
 
-            if (i_TypeChoice == "1" || i_TypeChoice == "2")
+            foreach (VehiclePropertyPrompt propertyPrompt in i_Vehicle.GetAdditionalPropertyPrompts())
             {
-                Console.Write("Enter color (Red, Yellow, Black, Silver): ");
-                vehicleInfo.Add("Color", Console.ReadLine());
-
-                Console.Write("Enter total number of doors: ");
-                vehicleInfo.Add("DoorsCount", Console.ReadLine());
-            }
-            else if (i_TypeChoice == "3" || i_TypeChoice == "4")
-            {
-                Console.Write("Enter license type (A, A2, B1, AB): ");
-                vehicleInfo.Add("LicenseType", Console.ReadLine());
-
-                Console.Write("Enter engine total volume (cc): ");
-                vehicleInfo.Add("EngineVolume", Console.ReadLine());
-            }
-            else if (i_TypeChoice == "5")
-            {
-                Console.Write("Is cargo cooled? (true/false): ");
-                vehicleInfo.Add("IsCooledCargo", Console.ReadLine());
-
-                Console.Write("Enter total cargo capacity volume: ");
-                vehicleInfo.Add("CargoVolume", Console.ReadLine());
+                Console.Write(propertyPrompt.Prompt);
+                vehicleInfo.Add(propertyPrompt.Key, Console.ReadLine());
             }
 
             return vehicleInfo;
@@ -255,6 +235,7 @@ namespace Ex03.ConsoleUI
             string statusChoiceFromUser = Console.ReadLine();
 
             eVehicleStatus newVehicleStatus = eVehicleStatus.InRepair;
+            bool isValidStatus = true;
 
             if (statusChoiceFromUser == "1")
             {
@@ -271,10 +252,14 @@ namespace Ex03.ConsoleUI
             else
             {
                 Console.WriteLine("Invalid status choice");
-                return;
+                isValidStatus = false;
             }
-            m_Manager.ChangeVehicleStatus(licensePlateNumber, newVehicleStatus);
-            Console.WriteLine("Status changed successfully");
+
+            if (isValidStatus)
+            {
+                m_Manager.ChangeVehicleStatus(licensePlateNumber, newVehicleStatus);
+                Console.WriteLine("Status changed successfully");
+            }
         }
 
         private void inflateToMax()
@@ -296,6 +281,7 @@ namespace Ex03.ConsoleUI
             string fuelChoiceFromUser = Console.ReadLine();
 
             eFuelType selectedFuelType = eFuelType.Soler;
+            bool isValidFuelChoice = true;
 
             if (fuelChoiceFromUser == "1")
             {
@@ -316,16 +302,19 @@ namespace Ex03.ConsoleUI
             else
             {
                 Console.WriteLine("Invalid fuel type selection");
-                return;
+                isValidFuelChoice = false;
             }
 
-            Console.Write("Enter amount of liters to add: ");
-            string amountInput = Console.ReadLine();
-            float amountOfLitersToAdd = float.Parse(amountInput);
+            if (isValidFuelChoice)
+            {
+                Console.Write("Enter amount of liters to add: ");
+                string amountInput = Console.ReadLine();
+                float amountOfLitersToAdd = float.Parse(amountInput);
 
-            m_Manager.RefuelVehicle(licensePlateNumber, selectedFuelType, amountOfLitersToAdd);
+                m_Manager.RefuelVehicle(licensePlateNumber, selectedFuelType, amountOfLitersToAdd);
 
-            Console.WriteLine("Refueling complete");
+                Console.WriteLine("Refueling complete");
+            }
         }
 
         private void charge()
@@ -347,11 +336,10 @@ namespace Ex03.ConsoleUI
         {
             Console.Write("Enter license plate: ");
             string licensePlateNumber = Console.ReadLine();
-            bool isVehicleFound = m_Manager.Records.ContainsKey(licensePlateNumber);
+            GarageRecord garageRecord = m_Manager.GetGarageRecord(licensePlateNumber);
 
-            if (isVehicleFound)
+            if (garageRecord != null)
             {
-                GarageRecord garageRecord = m_Manager.Records[licensePlateNumber];
                 Vehicle vehicle = garageRecord.Vehicle;
                 int wheelNumber = 1;
 
@@ -376,68 +364,9 @@ namespace Ex03.ConsoleUI
                     wheelNumber++;
                 }
 
-                if (vehicle is FuelCar)
+                foreach (string detailLine in vehicle.GetVehicleDetailsLines())
                 {
-                    FuelCar fuelCar = (FuelCar)vehicle;
-
-                    Console.WriteLine(string.Format("Fuel Type: {0}", fuelCar.Fuel.FuelType));
-                    Console.WriteLine(
-                        string.Format(
-                            "Fuel Status: {0:F2}/{1:F2} Liters",
-                            fuelCar.Fuel.CurrentFuelAmount,
-                            fuelCar.Fuel.MaxFuelAmount));
-                    Console.WriteLine(string.Format("Car Color: {0}", fuelCar.Color));
-                    Console.WriteLine(string.Format("Doors Count: {0}", fuelCar.DoorsCount));
-                }
-                else if (vehicle is ElectricCar)
-                {
-                    ElectricCar electricCar = (ElectricCar)vehicle;
-
-                    Console.WriteLine(
-                        string.Format(
-                            "Battery Status: {0:F2}/{1:F2} Hours",
-                            electricCar.Electric.RemainingBatteryHours,
-                            electricCar.Electric.MaxBatteryHours));
-                    Console.WriteLine(string.Format("Car Color: {0}", electricCar.Color));
-                    Console.WriteLine(string.Format("Doors Count: {0}", electricCar.DoorsCount));
-                }
-                else if (vehicle is FuelMotorcycle)
-                {
-                    FuelMotorcycle fuelMotorcycle = (FuelMotorcycle)vehicle;
-
-                    Console.WriteLine(string.Format("Fuel Type: {0}", fuelMotorcycle.Fuel.FuelType));
-                    Console.WriteLine(
-                        string.Format(
-                            "Fuel Status: {0:F2}/{1:F2} Liters",
-                            fuelMotorcycle.Fuel.CurrentFuelAmount,
-                            fuelMotorcycle.Fuel.MaxFuelAmount));
-                    Console.WriteLine(string.Format("License Type: {0}", fuelMotorcycle.License));
-                    Console.WriteLine(string.Format("Engine Volume: {0} cc", fuelMotorcycle.EngineVolume));
-                }
-                else if (vehicle is ElectricMotorcycle)
-                {
-                    ElectricMotorcycle electricMotorcycle = (ElectricMotorcycle)vehicle;
-
-                    Console.WriteLine(
-                        string.Format(
-                            "Battery Status: {0:F2}/{1:F2} Hours",
-                            electricMotorcycle.Electric.RemainingBatteryHours,
-                            electricMotorcycle.Electric.MaxBatteryHours));
-                    Console.WriteLine(string.Format("License Type: {0}", electricMotorcycle.License));
-                    Console.WriteLine(string.Format("Engine Volume: {0} cc", electricMotorcycle.EngineVolume));
-                }
-                else if (vehicle is FuelTruck)
-                {
-                    FuelTruck fuelTruck = (FuelTruck)vehicle;
-
-                    Console.WriteLine(string.Format("Fuel Type: {0}", fuelTruck.Fuel.FuelType));
-                    Console.WriteLine(
-                        string.Format(
-                            "Fuel Status: {0:F2}/{1:F2} Liters",
-                            fuelTruck.Fuel.CurrentFuelAmount,
-                            fuelTruck.Fuel.MaxFuelAmount));
-                    Console.WriteLine(string.Format("Is Refrigerated Cargo: {0}", fuelTruck.IsRefrigerated));
-                    Console.WriteLine(string.Format("Cargo Volume: {0:F2}", fuelTruck.CargoVolume));
+                    Console.WriteLine(detailLine);
                 }
             }
             else
