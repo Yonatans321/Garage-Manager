@@ -51,22 +51,6 @@ namespace Ex03.GarageLogic
             }
         }
 
-        public eLicenseType License
-        {
-            get
-            {
-                return m_LicenseType;
-            }
-        }
-
-        public int EngineVolume
-        {
-            get
-            {
-                return m_EngineVolume;
-            }
-        }
-
         private void setEnergyPercent(float i_EnergyPercent)
         {
             if (i_EnergyPercent < 0 || i_EnergyPercent > 100)

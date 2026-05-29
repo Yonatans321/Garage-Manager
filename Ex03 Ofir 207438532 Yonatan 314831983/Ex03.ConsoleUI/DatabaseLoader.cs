@@ -20,11 +20,6 @@ namespace Ex03.ConsoleUI
                     continue;
                 }
 
-                if (line.StartsWith("*"))
-                {
-                    break;
-                }
-
                 string[] data = line.Split(',');
                 string vehicleType = data[0];
                 string licensePlate = data[1];

@@ -12,13 +12,6 @@ namespace Ex03.GarageLogic
             m_Records = new Dictionary<string, GarageRecord>();
         }
 
-        public Dictionary<string, GarageRecord> Records
-        {
-            get
-            {
-                return m_Records;
-            }
-        }
 
         public bool IsVehicleInGarage(string i_LicenseNumber)
         {
