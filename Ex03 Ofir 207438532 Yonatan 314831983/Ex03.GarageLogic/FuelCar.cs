@@ -22,10 +22,23 @@ namespace Ex03.GarageLogic
         
         public override void SetSpecificProperties(Dictionary<string, string> i_Properties)
         {
+            float energyPercent = float.Parse(i_Properties["CurrentEnergy"]);
+
             m_Color = (eCarColor)Enum.Parse(typeof(eCarColor), i_Properties["Color"]);
             m_DoorsCount = int.Parse(i_Properties["DoorsCount"]);
-            m_FuelSystem.CurrentFuelAmount = float.Parse(i_Properties["CurrentEnergy"]);
-            m_EnergyPercentageRemaining = (m_FuelSystem.CurrentFuelAmount / m_FuelSystem.MaxFuelAmount) * 100f;
+
+            if (m_DoorsCount != 2 && m_DoorsCount != 3 && m_DoorsCount != 4 && m_DoorsCount != 5)
+            {
+                throw new ArgumentException("Invalid number of doors");
+            }
+
+            if (energyPercent < 0 || energyPercent > 100)
+            {
+                throw new ValueRangeException(0, 100);
+            }
+
+            m_EnergyPercentageRemaining = energyPercent;
+            m_FuelSystem.CurrentFuelAmount = (m_FuelSystem.MaxFuelAmount * energyPercent) / 100f;
 
             for (int i = 1; i <= 5; i++)
             {

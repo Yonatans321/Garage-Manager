@@ -24,10 +24,18 @@ namespace Ex03.GarageLogic
 
         public override void SetSpecificProperties(Dictionary<string, string> i_Properties)
         {
+            float energyPercent = float.Parse(i_Properties["CurrentEnergy"]);
+
             m_LicenseType = (eLicenseType)Enum.Parse(typeof(eLicenseType), i_Properties["LicenseType"]);
             m_EngineVolume = int.Parse(i_Properties["EngineVolume"]);
-            m_FuelSystem.CurrentFuelAmount = float.Parse(i_Properties["CurrentEnergy"]);
-            m_EnergyPercentageRemaining = (m_FuelSystem.CurrentFuelAmount / m_FuelSystem.MaxFuelAmount) * 100f;
+
+            if (energyPercent < 0 || energyPercent > 100)
+            {
+                throw new ValueRangeException(0, 100);
+            }
+
+            m_EnergyPercentageRemaining = energyPercent;
+            m_FuelSystem.CurrentFuelAmount = (m_FuelSystem.MaxFuelAmount * energyPercent) / 100f;
 
             for (int i = 1; i <= 2; i++)
             {
