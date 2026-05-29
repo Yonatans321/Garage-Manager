@@ -15,7 +15,12 @@ namespace Ex03.ConsoleUI
 
             foreach (string line in lines)
             {
-                if (string.IsNullOrWhiteSpace(line) || line.StartsWith("*"))
+                if (string.IsNullOrWhiteSpace(line))
+                {
+                    continue;
+                }
+
+                if (line.StartsWith("*"))
                 {
                     break;
                 }
