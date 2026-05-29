@@ -7,67 +7,75 @@ namespace Ex03.ConsoleUI
 {
     public class DatabaseLoader
     {
+        private const int k_FirstAdditionalFieldIndex = 8;
+
         public static void LoadVehiclesFromFile(string i_FilePath, GarageManager i_GarageManager)
         {
-            try
+            string[] lines = File.ReadAllLines(i_FilePath);
+
+            foreach (string line in lines)
             {
-                string[] lines = File.ReadAllLines(i_FilePath);
-
-                foreach (string line in lines)
+                if (string.IsNullOrWhiteSpace(line))
                 {
-                    if (string.IsNullOrWhiteSpace(line) || line.StartsWith("*"))
+                    continue;
+                }
+
+                if (line.StartsWith("*"))
+                {
+                    break;
+                }
+
+                string[] data = line.Split(',');
+                string vehicleType = data[0];
+                string licensePlate = data[1];
+                string modelName = data[2];
+                string energyPercentage = data[3];
+                string wheelManufacturer = data[4];
+                string currAirPressure = data[5];
+                string ownerName = data[6];
+                string ownerPhone = data[7];
+
+                Vehicle newVehicle = VehicleCreator.CreateVehicle(vehicleType, licensePlate, modelName);
+
+                if (newVehicle != null)
+                {
+                    Dictionary<string, string> properties = buildPropertiesFromFileLine(newVehicle, data, energyPercentage, wheelManufacturer, currAirPressure);
+
+                    newVehicle.SetSpecificProperties(properties);
+
+                    if (i_GarageManager.IsVehicleInGarage(licensePlate))
                     {
-                        break;
+                        i_GarageManager.ChangeVehicleStatus(licensePlate, eVehicleStatus.InRepair);
                     }
-
-                    string[] data = line.Split(',');
-                    string vehicleType = data[0];
-                    string licensePlate = data[1];
-                    string modelName = data[2];
-                    string energyPercentage = data[3];
-                    string wheelManufacturer = data[4];
-                    string currAirPressure = data[5];
-                    string ownerName = data[6];
-                    string ownerPhone = data[7];
-
-                    Vehicle newVehicle = VehicleCreator.CreateVehicle(vehicleType, licensePlate, modelName);
-
-                    if (newVehicle != null)
+                    else
                     {
-                        Dictionary<string, string> properties = new Dictionary<string, string>();
-
-                        properties.Add("CurrentEnergy", energyPercentage);
-                        properties.Add("WheelManufacturer", wheelManufacturer);
-                        properties.Add("WheelPressure", currAirPressure);
-
-                        if (vehicleType == "FuelCar" || vehicleType == "ElectricCar")
-                        {
-                            properties.Add("Color", data[8]);
-                            properties.Add("DoorsCount", data[9]);
-                        }
-
-                        else if (vehicleType == "FuelMotorcycle" || vehicleType == "ElectricMotorcycle")
-                        {
-                            properties.Add("LicenseType", data[8]);
-                            properties.Add("EngineVolume", data[9]);
-                        }
-
-                        else if (vehicleType == "FuelTruck")
-                        {
-                            properties.Add("IsCooledCargo", data[8]);
-                            properties.Add("CargoVolume", data[9]);
-                        }
-
-                        newVehicle.SetSpecificProperties(properties);
                         i_GarageManager.AddNewVehicleRecord(ownerName, ownerPhone, newVehicle);
                     }
                 }
             }
-            catch (Exception ex)
+        }
+
+        private static Dictionary<string, string> buildPropertiesFromFileLine(
+            Vehicle i_Vehicle,
+            string[] i_Data,
+            string i_EnergyPercentage,
+            string i_WheelManufacturer,
+            string i_CurrAirPressure)
+        {
+            Dictionary<string, string> properties = new Dictionary<string, string>();
+
+            properties.Add("CurrentEnergy", i_EnergyPercentage);
+            properties.Add("WheelManufacturer", i_WheelManufacturer);
+            properties.Add("WheelPressure", i_CurrAirPressure);
+
+            List<string> additionalKeys = i_Vehicle.GetAdditionalPropertyKeys();
+
+            for (int i = 0; i < additionalKeys.Count; i++)
             {
-                throw new Exception("Error loading vehicles from file: " + ex.Message);
+                properties.Add(additionalKeys[i], i_Data[k_FirstAdditionalFieldIndex + i]);
             }
-        
+
+            return properties;
         }
     }
 }

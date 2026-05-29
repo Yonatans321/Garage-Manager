@@ -25,6 +25,18 @@ namespace Ex03.GarageLogic
             return m_Records.ContainsKey(i_LicenseNumber);
         }
 
+        public GarageRecord GetGarageRecord(string i_LicenseNumber)
+        {
+            GarageRecord record = null;
+
+            if (m_Records.ContainsKey(i_LicenseNumber))
+            {
+                record = m_Records[i_LicenseNumber];
+            }
+
+            return record;
+        }
+
         public void ChangeVehicleStatus(string i_LicenseNumber, eVehicleStatus i_NewStatus)
         {
             if (!IsVehicleInGarage(i_LicenseNumber))

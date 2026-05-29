@@ -10,7 +10,7 @@ namespace Ex03.GarageLogic
         protected float m_EnergyPercentageRemaining;
         protected List<Wheel> m_Wheels;
 
-        public Vehicle(string i_LicenseNumber,string i_ModelName)
+        public Vehicle(string i_LicenseNumber, string i_ModelName)
         {
             m_ModelName = i_ModelName;
             m_LicenseNumber = i_LicenseNumber;
@@ -18,6 +18,12 @@ namespace Ex03.GarageLogic
         }
 
         public abstract void SetSpecificProperties(Dictionary<string, string> i_Properties);
+
+        public abstract List<string> GetAdditionalPropertyKeys();
+
+        public abstract List<VehiclePropertyPrompt> GetAdditionalPropertyPrompts();
+
+        public abstract List<string> GetVehicleDetailsLines();
 
         public string LicenseNumber
         {
