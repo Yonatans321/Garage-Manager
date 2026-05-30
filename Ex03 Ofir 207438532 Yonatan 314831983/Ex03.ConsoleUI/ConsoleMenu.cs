@@ -199,7 +199,7 @@ namespace Ex03.ConsoleUI
 
         private void displayLicenses()
         {
-            Console.WriteLine("Filter status? 1. InRepair, 2. Repaired, 3. Paid, 4. None");
+            Console.WriteLine("Filter status: 1. InRepair, 2. Repaired, 3. Paid, 4. None");
             string answerFromUser = Console.ReadLine();
 
             List<string> listOfLicensePlates;
