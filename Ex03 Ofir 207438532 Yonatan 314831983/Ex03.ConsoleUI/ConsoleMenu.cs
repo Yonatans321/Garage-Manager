@@ -21,7 +21,6 @@ namespace Ex03.ConsoleUI
             {
                 printMenuOptions();
                 string userChoice = Console.ReadLine();
-
                 Console.WriteLine();
 
                 try
@@ -55,6 +54,7 @@ namespace Ex03.ConsoleUI
         private bool handleChoice(string i_Choice)
         {
             bool keepRunning = true;
+
             if (i_Choice == "1")
             {
                 loadDatabaseFile();
@@ -325,14 +325,10 @@ namespace Ex03.ConsoleUI
         {
             Console.Write("Enter license plate: ");
             string licensePlateNumber = Console.ReadLine();
-
             Console.Write("Enter duration of charge in minutes: ");
             string minutesInput = Console.ReadLine();
-
             float chargeDurationInMinutes = float.Parse(minutesInput);
-
             m_Manager.ChargeVehicle(licensePlateNumber, chargeDurationInMinutes);
-
             Console.WriteLine("Charging complete");
         }
 
