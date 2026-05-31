@@ -235,7 +235,10 @@ namespace Ex03.ConsoleUI
             Console.Write("Enter license plate: ");
             string licensePlateNumber = Console.ReadLine();
 
-            Console.WriteLine("Select new status:\n1. InRepair\n2. Repaired\n3. Paid");
+            Console.WriteLine("Select new status:");
+            Console.WriteLine("1. InRepair");
+            Console.WriteLine("2. Repaired");
+            Console.WriteLine("3. Paid");
             string statusChoiceFromUser = Console.ReadLine();
 
             eVehicleStatus newVehicleStatus = eVehicleStatus.InRepair;
@@ -281,7 +284,11 @@ namespace Ex03.ConsoleUI
             Console.Write("Enter license plate: ");
             string licensePlateNumber = Console.ReadLine();
 
-            Console.WriteLine("Select fuel type:\n1. Soler\n2. Octan95\n3. Octan96\n4. Octan98");
+            Console.WriteLine("Select fuel type:");
+            Console.WriteLine("1. Soler");
+            Console.WriteLine("2. Octan95");
+            Console.WriteLine("3. Octan96");
+            Console.WriteLine("4. Octan98");
             string fuelChoiceFromUser = Console.ReadLine();
 
             eFuelType selectedFuelType = eFuelType.Soler;
