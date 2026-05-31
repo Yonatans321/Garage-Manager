@@ -5,8 +5,9 @@ namespace Ex03.GarageLogic
 {
     public abstract class Car : Vehicle
     {
+
         protected eCarColor m_Color;
-        protected int m_DoorsCount;
+        protected eNumOfDoors m_DoorsCount;
 
         public Car(string i_LicenseNumber, string i_ModelName)
             : base(i_LicenseNumber, i_ModelName)
@@ -35,10 +36,10 @@ namespace Ex03.GarageLogic
 
         protected void setCarProperties(Dictionary<string, string> i_Properties)
         {
-            m_Color = (eCarColor)Enum.Parse(typeof(eCarColor), i_Properties["Color"]);
-            m_DoorsCount = int.Parse(i_Properties["DoorsCount"]);
+            m_Color = (eCarColor)Enum.Parse(typeof(eCarColor), i_Properties["Color"], true);
+            m_DoorsCount = (eNumOfDoors)Enum.Parse(typeof(eNumOfDoors), i_Properties["DoorsCount"]);
 
-            if (m_DoorsCount != 2 && m_DoorsCount != 3 && m_DoorsCount != 4 && m_DoorsCount != 5)
+            if (m_DoorsCount < eNumOfDoors.Two || m_DoorsCount > eNumOfDoors.Five)
             {
                 throw new ArgumentException("Invalid number of doors");
             }
@@ -65,20 +66,5 @@ namespace Ex03.GarageLogic
             return lines;
         }
 
-        public eCarColor Color
-        {
-            get
-            {
-                return m_Color;
-            }
-        }
-
-        public int DoorsCount
-        {
-            get
-            {
-                return m_DoorsCount;
-            }
-        }
     }
 }
