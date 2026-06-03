@@ -50,6 +50,7 @@ namespace Ex03.GarageLogic
                 return m_ElectricSystem;
             }
         }
+
         private void setEnergyPercent(float i_EnergyPercent)
         {
             if (i_EnergyPercent < 0 || i_EnergyPercent > 100)

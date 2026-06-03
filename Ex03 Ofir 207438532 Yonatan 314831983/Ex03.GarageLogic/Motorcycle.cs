@@ -33,13 +33,13 @@ namespace Ex03.GarageLogic
             return prompts;
         }
 
-        protected void setMotorcycleProperties(Dictionary<string, string> i_Properties)
+        protected void SetMotorcycleProperties(Dictionary<string, string> i_Properties)
         {
             m_LicenseType = (eLicenseType)Enum.Parse(typeof(eLicenseType), i_Properties["LicenseType"]);
             m_EngineVolume = int.Parse(i_Properties["EngineVolume"]);
         }
 
-        protected void addMotorcycleWheels(Dictionary<string, string> i_Properties)
+        protected void AddMotorcycleWheels(Dictionary<string, string> i_Properties)
         {
             for (int i = 1; i <= 2; i++)
             {
@@ -50,7 +50,7 @@ namespace Ex03.GarageLogic
             }
         }
 
-        protected List<string> getMotorcycleDetailLines()
+        protected List<string> GetMotorcycleDetailLines()
         {
             List<string> lines = new List<string>();
 

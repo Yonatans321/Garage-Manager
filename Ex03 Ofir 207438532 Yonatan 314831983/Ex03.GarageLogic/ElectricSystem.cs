@@ -25,7 +25,7 @@ namespace Ex03.GarageLogic
             }
             else
             {
-                float maxHoursToCharge = m_MaxBatteryHours - m_RemainingBatteryHours;
+                float maxHoursToCharge = (m_MaxBatteryHours - m_RemainingBatteryHours) * 60f;
                 throw new ValueRangeException(0, maxHoursToCharge);
             }
         }

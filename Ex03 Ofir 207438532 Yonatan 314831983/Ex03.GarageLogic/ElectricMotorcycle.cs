@@ -23,10 +23,10 @@ namespace Ex03.GarageLogic
         {
             float energyPercent = float.Parse(i_Properties["CurrentEnergy"]);
 
-            setMotorcycleProperties(i_Properties);
+            SetMotorcycleProperties(i_Properties);
             setEnergyPercent(energyPercent);
             m_ElectricSystem.RemainingBatteryHours = (m_ElectricSystem.MaxBatteryHours * energyPercent) / 100f;
-            addMotorcycleWheels(i_Properties);
+            AddMotorcycleWheels(i_Properties);
         }
 
         public override List<string> GetVehicleDetailsLines()
@@ -38,7 +38,7 @@ namespace Ex03.GarageLogic
                     "Battery Status: {0:F2}/{1:F2} Hours",
                     m_ElectricSystem.RemainingBatteryHours,
                     m_ElectricSystem.MaxBatteryHours));
-            lines.AddRange(getMotorcycleDetailLines());
+            lines.AddRange(GetMotorcycleDetailLines());
 
             return lines;
         }
