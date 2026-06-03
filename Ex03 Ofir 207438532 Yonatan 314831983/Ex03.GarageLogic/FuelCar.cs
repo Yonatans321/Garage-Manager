@@ -23,10 +23,10 @@ namespace Ex03.GarageLogic
         {
             float energyPercent = float.Parse(i_Properties["CurrentEnergy"]);
 
-            setCarProperties(i_Properties);
+            SetCarProperties(i_Properties);
             setEnergyPercent(energyPercent);
             m_FuelSystem.CurrentFuelAmount = (m_FuelSystem.MaxFuelAmount * energyPercent) / 100f;
-            addCarWheels(i_Properties);
+            AddCarWheels(i_Properties);
         }
 
         public override List<string> GetVehicleDetailsLines()
@@ -40,7 +40,7 @@ namespace Ex03.GarageLogic
                     m_FuelSystem.CurrentFuelAmount,
                     m_FuelSystem.MaxFuelAmount));
 
-            lines.AddRange(getCarDetailLines());
+            lines.AddRange(GetCarDetailLines());
 
             return lines;
         }

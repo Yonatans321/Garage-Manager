@@ -15,36 +15,34 @@ namespace Ex03.ConsoleUI
 
             foreach (string line in lines)
             {
-                if (string.IsNullOrWhiteSpace(line))
+                if (!string.IsNullOrWhiteSpace(line))
                 {
-                    continue;
-                }
+                    string[] data = line.Split(',');
+                    string vehicleType = data[0];
+                    string licensePlate = data[1];
+                    string modelName = data[2];
+                    string energyPercentage = data[3];
+                    string wheelManufacturer = data[4];
+                    string currAirPressure = data[5];
+                    string ownerName = data[6];
+                    string ownerPhone = data[7];
+                    
+                    Vehicle newVehicle = VehicleCreator.CreateVehicle(vehicleType, licensePlate, modelName);
 
-                string[] data = line.Split(',');
-                string vehicleType = data[0];
-                string licensePlate = data[1];
-                string modelName = data[2];
-                string energyPercentage = data[3];
-                string wheelManufacturer = data[4];
-                string currAirPressure = data[5];
-                string ownerName = data[6];
-                string ownerPhone = data[7];
-
-                Vehicle newVehicle = VehicleCreator.CreateVehicle(vehicleType, licensePlate, modelName);
-
-                if (newVehicle != null)
-                {
-                    Dictionary<string, string> properties = buildPropertiesFromFileLine(newVehicle, data, energyPercentage, wheelManufacturer, currAirPressure);
-
-                    newVehicle.SetSpecificProperties(properties);
-
-                    if (i_GarageManager.IsVehicleInGarage(licensePlate))
+                    if (newVehicle != null)
                     {
-                        i_GarageManager.ChangeVehicleStatus(licensePlate, eVehicleStatus.InRepair);
-                    }
-                    else
-                    {
-                        i_GarageManager.AddNewVehicleRecord(ownerName, ownerPhone, newVehicle);
+                        Dictionary<string, string> properties = buildPropertiesFromFileLine(newVehicle, data, energyPercentage, wheelManufacturer, currAirPressure);
+
+                        newVehicle.SetSpecificProperties(properties);
+
+                        if (i_GarageManager.IsVehicleInGarage(licensePlate))
+                        {
+                            i_GarageManager.ChangeVehicleStatus(licensePlate, eVehicleStatus.InRepair);
+                        }
+                        else
+                        {
+                            i_GarageManager.AddNewVehicleRecord(ownerName, ownerPhone, newVehicle);
+                        }
                     }
                 }
             }

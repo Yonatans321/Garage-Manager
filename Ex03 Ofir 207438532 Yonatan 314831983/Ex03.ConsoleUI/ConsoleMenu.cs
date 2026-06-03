@@ -27,6 +27,10 @@ namespace Ex03.ConsoleUI
                 {
                     isRunning = handleChoice(userChoice);
                 }
+                catch (FormatException ex)
+                {
+                    Console.WriteLine("Invalid input format");
+                }
                 catch (Exception ex)
                 {
                     Console.WriteLine(ex.Message);
@@ -165,11 +169,10 @@ namespace Ex03.ConsoleUI
 
             Console.Write("Your choice: ");
             string typeChoice = Console.ReadLine();
-            int typeIndex;
 
-            if (int.TryParse(typeChoice, out typeIndex) && typeIndex >= 1 && typeIndex <= supportedTypes.Count)
+            if (int.TryParse(typeChoice, out int o_TypeIndex) && o_TypeIndex >= 1 && o_TypeIndex <= supportedTypes.Count)
             {
-                vehicleTypeString = supportedTypes[typeIndex - 1];
+                vehicleTypeString = supportedTypes[o_TypeIndex - 1];
             }
 
             return vehicleTypeString;

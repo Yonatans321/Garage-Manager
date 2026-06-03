@@ -25,7 +25,7 @@ namespace Ex03.GarageLogic
         {
             List<string> keys = new List<string>();
 
-            keys.Add("IsRefrigerated");
+            keys.Add("IsCooledCargo");
             keys.Add("CargoVolume");
 
             return keys;
@@ -45,7 +45,7 @@ namespace Ex03.GarageLogic
         {
             float energyPercent = float.Parse(i_Properties["CurrentEnergy"]);
 
-            m_IsCooledCargo = bool.Parse(i_Properties["IsRefrigerated"]);
+            m_IsCooledCargo = bool.Parse(i_Properties["IsCooledCargo"]);
             m_CargoVolume = float.Parse(i_Properties["CargoVolume"]);
 
             if (energyPercent < 0 || energyPercent > 100)

@@ -34,7 +34,7 @@ namespace Ex03.GarageLogic
             return prompts;
         }
 
-        protected void setCarProperties(Dictionary<string, string> i_Properties)
+        protected void SetCarProperties(Dictionary<string, string> i_Properties)
         {
             m_Color = (eCarColor)Enum.Parse(typeof(eCarColor), i_Properties["Color"], true);
             m_DoorsCount = (eNumOfDoors)Enum.Parse(typeof(eNumOfDoors), i_Properties["DoorsCount"]);
@@ -45,7 +45,7 @@ namespace Ex03.GarageLogic
             }
         }
 
-        protected void addCarWheels(Dictionary<string, string> i_Properties)
+        protected void AddCarWheels(Dictionary<string, string> i_Properties)
         {
             for (int i = 1; i <= 5; i++)
             {
@@ -56,7 +56,7 @@ namespace Ex03.GarageLogic
             }
         }
 
-        protected List<string> getCarDetailLines()
+        protected List<string> GetCarDetailLines()
         {
             List<string> lines = new List<string>();
 
